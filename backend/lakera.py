@@ -1,9 +1,10 @@
+import os
 from typing import Any, Dict, List, Optional
 
 import httpx
 
-LAKERA_URL = "https://api.lakera.ai/v2/guard"
-LAKERA_RESULTS_URL = "https://api.lakera.ai/v2/guard/results"
+LAKERA_URL = os.environ.get("LAKERA_URL", "https://api.lakera.ai/v2/guard")
+LAKERA_RESULTS_URL = os.environ.get("LAKERA_RESULTS_URL", "https://api.lakera.ai/v2/guard/results")
 
 # /guard/results returns confidence levels; treat these as detector hits for UI surfacing.
 _RESULTS_DETECTED_LEVELS = frozenset({"l1_confident", "l2_very_likely", "l3_likely"})
